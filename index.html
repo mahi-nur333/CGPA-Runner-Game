@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20260330-12" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── MENU SCREEN ── -->
+    <div id="menuScreen" class="screen active">
+      <div class="menu-bg">
+        <div class="scanlines"></div>
+        <div class="stars" id="stars"></div>
+      </div>
+      <div class="menu-content">
+        <div class="logo-area">
+          <div class="logo-sub">🎓 A University Survival Game</div>
+          <h1 class="logo-title">CGPA<br><span>RUNNER</span></h1>
+          <div class="logo-glow"></div>
+        </div>
+        <div class="menu-card">
+          <div class="hiscore-row">
+            <span>HIGH SCORE</span>
+            <span id="menuHiScore">0.00</span>
+          </div>
+          <div class="mode-row" id="modeRow">
+            <button class="mode-btn" id="btnModeEasy" type="button">EASY</button>
+            <button class="mode-btn active" id="btnModeMedium" type="button">MEDIUM</button>
+            <button class="mode-btn" id="btnModeHard" type="button">HARD</button>
+          </div>
+          <button class="btn btn-primary" id="btnPlay">▶ START GAME</button>
+          <button class="btn btn-secondary" id="btnHow">? HOW TO PLAY</button>
+        </div>
+        <div class="menu-chars">
+          <canvas id="menuCanvas" width="320" height="80"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOW TO PLAY SCREEN ── -->
+    <div id="howScreen" class="screen">
+      <div class="screen-inner">
+        <h2 class="screen-title">HOW TO PLAY</h2>
+        <p class="how-esc">Press <strong>ESC</strong> anytime during gameplay to return to Main Menu.</p>
+        <div class="how-grid">
+          <div class="how-item"><span class="how-key">SPACE / ↑</span><span>Jump over obstacles</span></div>
+          <div class="how-item"><span class="how-key">Double Jump</span><span>Use Study Boost meter</span></div>
+          <div class="how-item"><span class="how-key">ESC</span><span>Back to Main Menu</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#FAC775">Q</span><span>Quiz &minus;0.05 CGPA</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#F0997B">CT</span><span>Class Test &minus;0.10</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#85B7EB">AS</span><span>Assignment &minus;0.08</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#5DCAA5">LT</span><span>Lab Test &minus;0.12</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#D4537E">VI</span><span>Viva &minus;0.15</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#EF9F27">MT</span><span>Mid Term &minus;0.20</span></div>
+          <div class="how-item"><span class="how-icon" style="background:#E24B4A">FE</span><span>Final Exam &minus;0.30</span></div>
+          <div class="how-item"><span class="how-icon boost-icon">☕</span><span>Coffee = Boost Refill</span></div>
+        </div>
+        <p class="how-note">CGPA below 2.0 = lose a life &nbsp;|&nbsp; 5 lives total &nbsp;|&nbsp; 4 years to graduate</p>
+        <button class="btn btn-primary" id="btnBack">← BACK</button>
+      </div>
+    </div>
+
+    <!-- ── GAME SCREEN ── -->
+    <div id="gameScreen" class="screen">
+      <div id="hud">
+        <div class="hud-left">
+          <div class="hud-item">
+            <span class="hud-label">YEAR</span>
+            <span class="hud-val" id="hudYear">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SEM</span>
+            <span class="hud-val" id="hudSem">1</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="cgpa-display">
+            <span class="hud-label">CGPA</span>
+            <span class="hud-val big" id="hudCgpa">4.00</span>
+            <span class="hud-label">/ 4.00</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <span class="hud-val" id="hudLives">❤️❤️❤️❤️❤️</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">DIST</span>
+            <span class="hud-val" id="hudDist">0m</span>
+          </div>
+        </div>
+      </div>
+      <div id="boostHud">
+        <span class="hud-label">STUDY BOOST</span>
+        <div id="boostTrack"><div id="boostBar"></div></div>
+        <span id="boostPct">0%</span>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+      <div id="msgBanner" class="hidden"></div>
+    </div>
+
+    <!-- ── PAUSE / NEXT YEAR / GAME OVER / WIN SCREEN (modal overlay) ── -->
+    <div id="modalOverlay" class="hidden">
+      <div id="modalBox">
+        <div id="modalBadge"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalMsg"></p>
+        <div id="modalStats"></div>
+        <div class="modal-btns">
+          <button class="btn btn-primary" id="modalAction"></button>
+          <button class="btn btn-secondary hidden" id="modalMenu">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="Js/sounds.js?v=20260330-16"></script>
+  <script src="Js/sprites.js?v=20260330-16"></script>
+  <script src="Js/game.js?v=20260330-16"></script>
+  <script src="Js/main.js?v=20260330-16"></script>
+</body>
+</html>

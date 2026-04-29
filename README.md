@@ -1,53 +1,18 @@
 # 🎓 CGPA Runner
 
-A retro pixel-art browser game for CSE students. Survive 4 years of university by jumping over academic obstacles.
+A retro pixel-art browser game about surviving 4 years of university by jumping over academic obstacles.
 
----
+**Play Live:** https://mahi-nur333.github.io/CGPA-Runner-Game/
 
-## 📁 Project Structure
 
-```text
-Game/
-├── index.html          ← Main HTML (entry point)
-├── style.css           ← All styles (retro dark theme)
-├── Js/
-│   ├── sounds.js       ← Web Audio API sound effects
-│   ├── sprites.js      ← Canvas pixel sprite drawing
-│   ├── game.js         ← Core game engine & logic
-│   └── main.js         ← UI controller & screen manager
-└── README.md
-```
 
-> ✅ No frameworks, no npm build tools — pure HTML/CSS/JS.
+## ✨ Highlights
 
----
-
-## 🖥️ Running in VS Code
-
-### Step 1 — Install VS Code
-Download from: https://code.visualstudio.com/
-
-### Step 2 — Open the project folder
-1. Open VS Code
-2. Go to **File → Open Folder**
-3. Select the `Game` folder
-
-### Step 3 — Install Live Server extension (optional)
-1. Press `Ctrl+Shift+X` (Extensions panel)
-2. Search: **Live Server** (by Ritwick Dey)
-3. Click **Install**
-
-### Step 4 — Run the game
-1. Right-click on `index.html` in Explorer
-2. Click **Open with Live Server**
-3. Browser opens at a local URL (for example `http://127.0.0.1:5500`)
-4. 🎮 Play
-
-### Alternative terminal run
-```bash
-npx --yes http-server . -p 5501
-```
-Then open `http://127.0.0.1:5501`
+- Pure HTML/CSS/JS (no frameworks or build tools)
+- Canvas-based pixel sprites and animation loop
+- Web Audio API sound effects
+- Difficulty modes, boost meter, lives, and year progression
+- Responsive UI for desktop and mobile
 
 ---
 
@@ -62,6 +27,34 @@ Then open `http://127.0.0.1:5501`
 | Esc Mode | Select `Menu / Pause` in menu |
 | Esc Key (Menu mode) | Returns to main menu |
 | Esc Key (Pause mode) | Pause/resume game |
+
+---
+
+## 🧪 Local Run
+
+### Option A — Open with VS Code Live Server
+1. Open the project folder in VS Code
+2. Right-click `index.html` → **Open with Live Server**
+
+### Option B — Use a simple static server
+```bash
+npx --yes http-server . -p 5501
+```
+Then open `http://127.0.0.1:5501`
+
+---
+
+## 🚀 Deploy for Free
+
+### GitHub Pages (recommended)
+1. Go to **Settings → Pages** in this repository
+2. **Source**: Deploy from a branch
+3. **Branch**: `main` and **Folder**: `/ (root)`
+4. Click **Save**
+
+### Netlify Drop
+1. Open https://app.netlify.com/drop
+2. Drag and drop the project folder
 
 ---
 
@@ -82,29 +75,19 @@ Then open `http://127.0.0.1:5501`
 
 ---
 
-## 🚀 Deployment Options
+## 📁 Project Structure
 
-### Option A — GitHub Pages (Free, Recommended)
-
-1. Create a free account at https://github.com
-2. Create a new repository (e.g. `cgpa-runner`)
-3. Upload all files from this folder
-4. Go to **Settings → Pages**
-5. Source: **Deploy from branch → main → / (root)**
-6. Click **Save**
-7. Live URL example: `https://yourusername.github.io/cgpa-runner`
-
-### Option B — Netlify Drop (Fastest)
-
-1. Go to https://netlify.com
-2. Drag this project folder onto the page
-3. Get a live URL instantly
-
-### Option C — Vercel
-
-1. Install Vercel CLI: `npm i -g vercel`
-2. Run `vercel` inside project folder
-3. Follow prompts
+```text
+Game/
+├── index.html          ← Main HTML (entry point)
+├── style.css           ← All styles (retro dark theme)
+├── Js/
+│   ├── sounds.js       ← Web Audio API sound effects
+│   ├── sprites.js      ← Canvas pixel sprite drawing
+│   ├── game.js         ← Core game engine & logic
+│   └── main.js         ← UI controller & screen manager
+└── README.md
+```
 
 ---
 
@@ -128,12 +111,9 @@ Then open `http://127.0.0.1:5501`
 
 ## 💡 Extending the Game
 
-- Add image sprites: replace `Sprites.drawPlayer()` with `ctx.drawImage()`
-- Add more levels: modify `YEAR_SPEEDS` and `YEAR_SPAWN` in `Js/game.js`
-- Add new obstacles: extend `OBSTACLES` in `Js/game.js`
+- Replace procedural sprites with image sprites
+- Add new obstacles or year tiers in `Js/game.js`
 - Add background music loop in `Js/sounds.js`
-- Add save/load profile per player
+- Add local save/load for high score
 
----
 
-Made with ❤️ for CSE Computer Graphics & Image Processing course.
